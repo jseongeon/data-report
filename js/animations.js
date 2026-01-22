@@ -4,7 +4,7 @@
  */
 
 /**
- * Scroll Animation - 요소가 뷰포트에 들어올 때 애니메이션 적용
+ * Scroll Animation - 요소가 뷰포트에 들어올 때 애니메이션 적용 (토스 스타일)
  */
 export function initScrollAnimations() {
   const observerOptions = {
@@ -24,12 +24,23 @@ export function initScrollAnimations() {
 
   // 애니메이션 대상 요소들
   const animatedElements = document.querySelectorAll(
-    '.problem-item, .process-card, .structure-item, .value-card, .result-card'
+    '.problem-item, .process-card, .structure-item, .value-card, .result-card, .tool-tag'
   );
 
-  animatedElements.forEach(el => {
+  animatedElements.forEach((el, index) => {
     el.classList.add('animate-on-scroll');
+    // Stagger 효과를 위한 지연 시간 추가
+    if (el.classList.contains('tool-tag') || el.classList.contains('process-card')) {
+      el.style.transitionDelay = `${index * 0.05}s`;
+    }
     observer.observe(el);
+  });
+
+  // 섹션 헤더 애니메이션
+  const sectionHeaders = document.querySelectorAll('.eyebrow, .title-lg, .title-md, .process-header');
+  sectionHeaders.forEach(header => {
+    header.classList.add('animate-fade');
+    observer.observe(header);
   });
 }
 

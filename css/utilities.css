@@ -2,14 +2,55 @@
    Utilities - Helper Classes
    =================================== */
 
-/* Animation Classes */
+/* Animation Classes - 토스 스타일 */
 .animate-on-scroll {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  transform: translateY(30px);
+  transition: opacity 0.8s var(--ease-out-cubic),
+              transform 0.8s var(--ease-out-cubic);
+  will-change: opacity, transform;
 }
 
 .animate-on-scroll.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Stagger Animation - 순차적 등장 */
+.animate-stagger {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s var(--ease-out-cubic),
+              transform 0.8s var(--ease-out-cubic);
+  will-change: opacity, transform;
+}
+
+.animate-stagger.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Fade In Animation */
+.animate-fade {
+  opacity: 0;
+  transition: opacity 1s var(--ease-out-cubic);
+  will-change: opacity;
+}
+
+.animate-fade.is-visible {
+  opacity: 1;
+}
+
+/* Scale Animation */
+.animate-scale {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.6s var(--ease-out-cubic),
+              transform 0.6s var(--ease-out-cubic);
+  will-change: opacity, transform;
+}
+
+.animate-scale.is-visible {
+  opacity: 1;
+  transform: scale(1);
 }

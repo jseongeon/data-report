@@ -23,6 +23,7 @@
 .btn-primary:hover {
   background: #1B6AE8;
   transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(49, 130, 246, 0.3);
 }
 
 .btn-secondary {
@@ -40,12 +41,14 @@
   background: var(--color-bg);
   border-radius: 20px;
   border: 1px solid var(--color-border);
-  transition: all 0.2s;
+  transition: all 0.4s var(--ease-out-cubic);
+  will-change: transform, box-shadow;
 }
 
 .process-card:hover {
   border-color: var(--color-accent);
-  box-shadow: 0 4px 24px rgba(49, 130, 246, 0.08);
+  box-shadow: var(--shadow-accent);
+  transform: translateY(-4px);
 }
 
 .process-step {
@@ -73,6 +76,14 @@
   border-radius: 20px;
   border: 1px solid var(--color-border);
   text-align: center;
+  transition: all 0.4s var(--ease-out-cubic);
+  will-change: transform, box-shadow;
+}
+
+.value-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+  border-color: var(--color-accent);
 }
 
 .value-icon {
@@ -96,6 +107,14 @@
   background: var(--color-bg);
   border-radius: 16px;
   border: 1px solid var(--color-border);
+  transition: all 0.4s var(--ease-out-cubic);
+  will-change: transform, box-shadow;
+}
+
+.result-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  border-color: var(--color-accent);
 }
 
 .result-card-label {
@@ -119,4 +138,12 @@
   font-size: 15px;
   font-weight: 500;
   color: var(--color-secondary);
+  transition: all 0.3s var(--ease-out-cubic);
+}
+
+.tool-tag:hover {
+  background: var(--color-accent-light);
+  color: var(--color-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(49, 130, 246, 0.15);
 }

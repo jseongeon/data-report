@@ -16,4 +16,14 @@
   --color-bg: #FFFFFF;
   --color-bg-secondary: #F9FAFB;
   --color-border: #E5E8EB;
+  
+  /* Animation Easing - 토스 스타일 */
+  --ease-out-cubic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-cubic: cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Shadow - 토스 스타일 */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.08);
+  --shadow-accent: 0 8px 24px rgba(49, 130, 246, 0.12);
 }
