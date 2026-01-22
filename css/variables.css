@@ -1,0 +1,19 @@
+/* ===================================
+   CSS Variables
+   =================================== */
+
+:root {
+  --color-primary: #191F28;
+  --color-secondary: #333D4B;
+  --color-text: #4E5968;
+  --color-text-light: #8B95A1;
+  --color-accent: #3182F6;
+  --color-accent-light: #E8F3FF;
+  --color-success: #00C471;
+  --color-success-light: #E8FAF0;
+  --color-error: #F04452;
+  --color-error-light: #FFEBEE;
+  --color-bg: #FFFFFF;
+  --color-bg-secondary: #F9FAFB;
+  --color-border: #E5E8EB;
+}

@@ -1,0 +1,391 @@
+/* ===================================
+   Sections - Page Section Styles
+   =================================== */
+
+/* Hero Section */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: var(--color-bg);
+  position: relative;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.hero-content {
+  max-width: 640px;
+}
+
+.hero .eyebrow {
+  margin-bottom: 24px;
+}
+
+.hero .title-xl {
+  margin-bottom: 24px;
+}
+
+.hero .desc {
+  font-size: 20px;
+  color: var(--color-text-light);
+  margin-bottom: 48px;
+}
+
+.hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 32px;
+  border-top: 1px solid var(--color-border);
+}
+
+.hero-meta span {
+  font-size: 15px;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-accent-light);
+  color: var(--color-accent);
+  padding: 8px 16px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Stats Banner */
+.stats-banner {
+  background: var(--color-primary);
+  padding: 60px 0;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  text-align: center;
+}
+
+.stat-number {
+  font-size: clamp(36px, 8vw, 48px);
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Problem Section */
+.problem-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.problem-item {
+  display: flex;
+  gap: 20px;
+  padding: 28px 32px;
+  background: var(--color-bg);
+  border-radius: 16px;
+  border: 1px solid var(--color-border);
+  transition: box-shadow 0.2s;
+}
+
+.problem-item:hover {
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+.problem-number {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  background: var(--color-error-light);
+  color: var(--color-error);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.problem-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 6px;
+}
+
+.problem-desc {
+  font-size: 15px;
+  color: var(--color-text-light);
+}
+
+/* Quote Section */
+.quote-section {
+  background: var(--color-primary);
+  padding: 100px 0;
+  text-align: center;
+}
+
+.quote-text {
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 600;
+  color: #FFFFFF;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+.quote-text::before {
+  content: '"';
+}
+
+.quote-text::after {
+  content: '"';
+}
+
+/* Process Section */
+.process-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.process-header .desc {
+  margin-top: 16px;
+  color: var(--color-text-light);
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+/* Tools Section */
+.tools-section {
+  text-align: center;
+}
+
+.tools-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+/* Structure Section */
+.structure-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 48px;
+}
+
+.structure-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 24px 28px;
+  background: var(--color-bg-secondary);
+  border-radius: 16px;
+}
+
+.structure-number {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  background: var(--color-primary);
+  color: #FFFFFF;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.structure-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 4px;
+}
+
+.structure-desc {
+  font-size: 15px;
+  color: var(--color-text-light);
+}
+
+/* Value Section */
+.value-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+
+/* Results Section */
+.results-highlight {
+  background: var(--color-bg-secondary);
+  border-radius: 24px;
+  padding: 48px;
+  margin-top: 48px;
+}
+
+.results-kpi {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.kpi-label {
+  font-size: 14px;
+  color: var(--color-text-light);
+  margin-bottom: 8px;
+}
+
+.kpi-value {
+  font-size: 56px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.kpi-before .kpi-value {
+  color: var(--color-text-light);
+}
+
+.kpi-after .kpi-value {
+  color: var(--color-primary);
+}
+
+.kpi-arrow {
+  font-size: 32px;
+  color: var(--color-accent);
+}
+
+.kpi-growth {
+  background: var(--color-success-light);
+  padding: 20px 32px;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.kpi-growth-number {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--color-success);
+  letter-spacing: -0.02em;
+}
+
+.kpi-growth-label {
+  font-size: 14px;
+  color: var(--color-success);
+  font-weight: 500;
+}
+
+.results-note {
+  text-align: center;
+  font-size: 16px;
+  color: var(--color-text);
+}
+
+.results-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 32px;
+}
+
+/* CTA Section */
+.cta-section {
+  background: var(--color-primary);
+  padding: 100px 0;
+  text-align: center;
+}
+
+.cta-section .eyebrow {
+  color: var(--color-accent);
+}
+
+.cta-section .title-lg {
+  color: #FFFFFF;
+  margin-bottom: 48px;
+}
+
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Thank You Section */
+.thankyou-section {
+  padding: 140px 0;
+  text-align: center;
+}
+
+.thankyou-title {
+  font-size: clamp(28px, 5vw, 40px);
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+
+.thankyou-highlight {
+  font-size: clamp(40px, 8vw, 64px);
+  font-weight: 700;
+  color: var(--color-accent);
+  letter-spacing: -0.03em;
+  margin-bottom: 48px;
+}
+
+.thankyou-divider {
+  width: 80px;
+  height: 4px;
+  background: var(--color-border);
+  margin: 0 auto 32px;
+  border-radius: 2px;
+}
+
+.thankyou-author {
+  font-size: 16px;
+  color: var(--color-text-light);
+}
+
+/* Footer */
+footer {
+  padding: 40px 0;
+  text-align: center;
+  background: var(--color-bg-secondary);
+  border-top: 1px solid var(--color-border);
+}
+
+footer p {
+  font-size: 14px;
+  color: var(--color-text-light);
+}
