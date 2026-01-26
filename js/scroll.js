@@ -22,3 +22,25 @@ export function initSmoothScroll() {
     });
   });
 }
+
+/**
+ * Scroll Animation - 스크롤 시 요소 애니메이션
+ */
+export function initScrollAnimation() {
+  const takeawaySection = document.querySelector('.takeaway-section');
+  
+  if (!takeawaySection) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.3
+  });
+
+  observer.observe(takeawaySection);
+}

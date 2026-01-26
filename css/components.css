@@ -18,21 +18,48 @@
 .btn-primary {
   background: var(--color-accent);
   color: #FFFFFF;
+  transition: all 0.4s ease;
 }
 
 .btn-primary:hover {
   background: #1B6AE8;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(49, 130, 246, 0.3);
+  transform: translateY(-3px);
+  box-shadow: 
+    0 0 20px rgba(49, 130, 246, 0.5),
+    0 0 40px rgba(49, 130, 246, 0.3),
+    0 0 60px rgba(49, 130, 246, 0.1);
+  animation: glow 1.5s ease-in-out infinite alternate;
 }
 
 .btn-secondary {
   background: rgba(255, 255, 255, 0.1);
   color: #FFFFFF;
+  transition: all 0.4s ease;
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-3px);
+  box-shadow: 
+    0 0 20px rgba(255, 255, 255, 0.4),
+    0 0 40px rgba(255, 255, 255, 0.2),
+    0 0 60px rgba(255, 255, 255, 0.1);
+  animation: glowWhite 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes glowWhite {
+  from {
+    box-shadow: 
+      0 0 20px rgba(255, 255, 255, 0.4),
+      0 0 40px rgba(255, 255, 255, 0.2),
+      0 0 60px rgba(255, 255, 255, 0.1);
+  }
+  to {
+    box-shadow: 
+      0 0 25px rgba(255, 255, 255, 0.5),
+      0 0 50px rgba(255, 255, 255, 0.3),
+      0 0 75px rgba(255, 255, 255, 0.15);
+  }
 }
 
 /* Cards */
@@ -133,17 +160,37 @@
 .tool-tag {
   display: inline-block;
   padding: 12px 24px;
-  background: var(--color-bg-secondary);
+  background: var(--color-accent-light);
   border-radius: 100px;
   font-size: 15px;
   font-weight: 500;
-  color: var(--color-secondary);
-  transition: all 0.3s var(--ease-out-cubic);
+  color: var(--color-accent);
+  transition: all 0.4s ease;
+  border: 1px solid transparent;
 }
 
 .tool-tag:hover {
-  background: var(--color-accent-light);
-  color: var(--color-accent);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(49, 130, 246, 0.15);
+  background: var(--color-accent);
+  color: #FFFFFF;
+  transform: translateY(-3px);
+  box-shadow: 
+    0 0 20px rgba(49, 130, 246, 0.5),
+    0 0 40px rgba(49, 130, 246, 0.3),
+    0 0 60px rgba(49, 130, 246, 0.1);
+  animation: glow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 
+      0 0 20px rgba(49, 130, 246, 0.5),
+      0 0 40px rgba(49, 130, 246, 0.3),
+      0 0 60px rgba(49, 130, 246, 0.1);
+  }
+  to {
+    box-shadow: 
+      0 0 25px rgba(49, 130, 246, 0.6),
+      0 0 50px rgba(49, 130, 246, 0.4),
+      0 0 75px rgba(49, 130, 246, 0.2);
+  }
 }

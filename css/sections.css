@@ -24,6 +24,8 @@
 
 .hero-content {
   max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
   animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -67,6 +69,7 @@
 .hero-meta {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 16px;
   padding-top: 32px;
   border-top: 1px solid var(--color-border);
@@ -127,7 +130,7 @@
   color: rgba(255, 255, 255, 0.6);
 }
 
-/* Problem Section */
+/* Problem Section - 좌측 정렬 */
 .problem-list {
   display: flex;
   flex-direction: column;
@@ -137,6 +140,7 @@
 
 .problem-item {
   display: flex;
+  align-items: center;
   gap: 20px;
   padding: 28px 32px;
   background: var(--color-bg);
@@ -188,10 +192,10 @@
 }
 
 .quote-text {
-  font-size: clamp(24px, 4vw, 32px);
+  font-size: clamp(20px, 3.5vw, 28px);
   font-weight: 600;
   color: #FFFFFF;
-  line-height: 1.5;
+  line-height: 2.5;
   letter-spacing: -0.02em;
   position: relative;
   z-index: 1;
@@ -231,13 +235,25 @@
 
 .tools-grid {
   display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
   margin-top: 32px;
 }
 
-/* Structure Section */
+.tools-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* Structure Section - 우측 정렬 */
+.structure-section > .container > .eyebrow,
+.structure-section > .container > .title-lg {
+  text-align: right;
+}
+
 .structure-list {
   display: flex;
   flex-direction: column;
@@ -247,7 +263,7 @@
 
 .structure-item {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 20px;
   padding: 24px 28px;
   background: var(--color-bg-secondary);
@@ -394,6 +410,42 @@
   justify-content: center;
   gap: 16px;
   flex-wrap: wrap;
+}
+
+/* Key Takeaway Section */
+.takeaway-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 70px;
+}
+
+.takeaway-line {
+  font-size: clamp(28px, 5vw, 36px);
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.takeaway-section.is-visible .takeaway-line:nth-child(1) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.2s;
+}
+
+.takeaway-section.is-visible .takeaway-line:nth-child(2) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.5s;
+}
+
+.takeaway-section.is-visible .takeaway-line:nth-child(3) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.8s;
 }
 
 /* Thank You Section */

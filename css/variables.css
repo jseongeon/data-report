@@ -3,6 +3,9 @@
    =================================== */
 
 :root {
+  /* ===================================
+     Colors
+     =================================== */
   --color-primary: #191F28;
   --color-secondary: #333D4B;
   --color-text: #4E5968;
@@ -17,13 +20,85 @@
   --color-bg-secondary: #F9FAFB;
   --color-border: #E5E8EB;
   
-  /* Animation Easing - 토스 스타일 */
+  /* ===================================
+     Breakpoints (참조용 - CSS에서 직접 사용 불가)
+     미디어 쿼리에서는 하드코딩 필요
+     =================================== */
+  /* --bp-xs: 320px;   초소형 모바일 */
+  /* --bp-sm: 640px;   모바일 */
+  /* --bp-md: 1024px;  태블릿 */
+  /* --bp-lg: 1440px;  데스크톱 */
+  /* --bp-xl: 1900px;  대형 데스크톱 */
+  
+  /* ===================================
+     Fluid Typography Scale
+     min: 320px viewport, max: 1900px viewport
+     clamp(min, preferred, max)
+     =================================== */
+  /* Title XL: 28px @ 320px → 90px @ 1900px */
+  --font-title-xl: clamp(1.75rem, 1rem + 3.9vw, 5.625rem);
+  
+  /* Title LG: 24px @ 320px → 74px @ 1900px */
+  --font-title-lg: clamp(1.5rem, 0.85rem + 3.2vw, 4.625rem);
+  
+  /* Title MD: 22px @ 320px → 38px @ 1900px */
+  --font-title-md: clamp(1.375rem, 1.1rem + 1vw, 2.375rem);
+  
+  /* Title SM: 18px @ 320px → 28px @ 1900px */
+  --font-title-sm: clamp(1.125rem, 0.95rem + 0.63vw, 1.75rem);
+  
+  /* Body: 16px @ 320px → 24px @ 1900px */
+  --font-body: clamp(1rem, 0.9rem + 0.5vw, 1.5rem);
+  
+  /* Body SM: 14px @ 320px → 22px @ 1900px */
+  --font-body-sm: clamp(0.875rem, 0.77rem + 0.5vw, 1.375rem);
+  
+  /* Caption: 12px @ 320px → 20px @ 1900px */
+  --font-caption: clamp(0.75rem, 0.65rem + 0.5vw, 1.25rem);
+  
+  /* Eyebrow: 14px @ 320px → 20px @ 1900px */
+  --font-eyebrow: clamp(0.875rem, 0.8rem + 0.38vw, 1.25rem);
+  
+  /* ===================================
+     Fluid Spacing Scale
+     =================================== */
+  /* Section Padding: 60px @ 320px → 240px @ 1900px */
+  --space-section: clamp(3.75rem, 2rem + 11.4vw, 15rem);
+  
+  /* Section SM Padding: 45px @ 320px → 180px @ 1900px */
+  --space-section-sm: clamp(2.8rem, 1.5rem + 8.5vw, 11.25rem);
+  
+  /* Container Padding: 18px @ 320px → 72px @ 1900px */
+  --space-container: clamp(1.125rem, 0.5rem + 3.4vw, 4.5rem);
+  
+  /* Gap LG: 14px @ 320px → 64px @ 1900px */
+  --space-gap-lg: clamp(0.875rem, 0.2rem + 3.16vw, 4rem);
+  
+  /* Gap MD: 12px @ 320px → 32px @ 1900px */
+  --space-gap-md: clamp(0.75rem, 0.5rem + 1.26vw, 2rem);
+  
+  /* Gap SM: 10px @ 320px → 24px @ 1900px */
+  --space-gap-sm: clamp(0.625rem, 0.45rem + 0.88vw, 1.5rem);
+  
+  /* ===================================
+     Animation Easing - 토스 스타일
+     =================================== */
   --ease-out-cubic: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-cubic: cubic-bezier(0.4, 0, 0.2, 1);
   
-  /* Shadow - 토스 스타일 */
+  /* ===================================
+     Shadow - 토스 스타일
+     =================================== */
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
   --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06);
   --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.08);
   --shadow-accent: 0 8px 24px rgba(49, 130, 246, 0.12);
+  
+  /* ===================================
+     Safe Area Insets (노치 기기 대응)
+     =================================== */
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-left: env(safe-area-inset-left, 0px);
+  --safe-area-right: env(safe-area-inset-right, 0px);
 }

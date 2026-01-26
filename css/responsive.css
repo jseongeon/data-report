@@ -1,14 +1,363 @@
 /* ===================================
    Responsive Design - 정교한 반응형 설계
    토스 스타일 반응형 디자인
-   1900px 이상 화면을 기준으로 비례 조정
+   
+   브레이크포인트 시스템:
+   - 초소형 모바일: ~319px
+   - 모바일: 320px ~ 640px
+   - 태블릿: 641px ~ 1024px
+   - 데스크톱: 1025px ~ 1440px
+   - 대형 데스크톱: 1441px ~ 1899px
+   - 초대형 데스크톱: 1900px~
    =================================== */
+
+/* ===================================
+   Safe Area Inset 지원 (노치 기기 대응)
+   =================================== */
+.container,
+.container-wide {
+  padding-left: max(var(--space-container), var(--safe-area-left));
+  padding-right: max(var(--space-container), var(--safe-area-right));
+}
+
+footer {
+  padding-bottom: max(40px, var(--safe-area-bottom));
+}
+
+/* ===================================
+   초소형 모바일 (319px 이하)
+   매우 작은 화면 기기 대응
+   =================================== */
+@media (max-width: 319px) {
+  /* Layout - 최소한의 여백 */
+  .section {
+    padding: 40px 0;
+  }
+
+  .section-sm {
+    padding: 30px 0;
+  }
+
+  .container,
+  .container-wide {
+    padding-left: max(12px, var(--safe-area-left));
+    padding-right: max(12px, var(--safe-area-right));
+  }
+
+  /* Typography - 최소 가독성 확보 */
+  .eyebrow {
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+
+  .title-xl {
+    font-size: 24px;
+    line-height: 1.35;
+    margin-bottom: 12px;
+  }
+
+  .title-lg,
+  .takeaway-line {
+    font-size: 20px;
+    line-height: 1.35;
+  }
+
+  .title-md {
+    font-size: 18px;
+  }
+
+  .title-sm {
+    font-size: 16px;
+  }
+
+  .desc {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .desc-sm {
+    font-size: 13px;
+  }
+
+  /* Hero Section */
+  .hero {
+    min-height: auto;
+    padding: 40px 0 24px;
+  }
+
+  .hero .desc {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  .hero-meta {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding-top: 16px;
+  }
+
+  .hero-meta span {
+    font-size: 13px;
+  }
+
+  .hero-badge {
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+
+  /* Stats Banner */
+  .stats-banner {
+    padding: 36px 0;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .stat-number {
+    font-size: 32px;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 13px;
+  }
+
+  /* Problem Section */
+  .problem-list {
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .problem-item {
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .problem-number {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+
+  .problem-title {
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+
+  .problem-desc {
+    font-size: 13px;
+  }
+
+  /* Quote Section */
+  .quote-section {
+    padding: 40px 0;
+  }
+
+  .quote-text {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  /* Process Section */
+  .process-header {
+    margin-bottom: 24px;
+  }
+
+  .process-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .process-card {
+    padding: 16px;
+  }
+
+  .process-step {
+    font-size: 11px;
+    padding: 4px 10px;
+    margin-bottom: 8px;
+  }
+
+  /* Tools Section */
+  .tools-grid {
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .tools-row {
+    gap: 8px;
+  }
+
+  .tool-tag {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  /* Structure Section */
+  .structure-list {
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .structure-item {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .structure-number {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+
+  .structure-title {
+    font-size: 15px;
+  }
+
+  .structure-desc {
+    font-size: 13px;
+  }
+
+  /* Value Section */
+  .value-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .value-card {
+    padding: 16px 14px;
+  }
+
+  .value-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+
+  /* Results Section */
+  .results-highlight {
+    padding: 20px 14px;
+    margin-top: 20px;
+    border-radius: 12px;
+  }
+
+  .results-kpi {
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .kpi-value {
+    font-size: 36px;
+  }
+
+  .kpi-arrow {
+    font-size: 24px;
+    transform: rotate(90deg);
+  }
+
+  .kpi-growth {
+    padding: 12px 16px;
+    border-radius: 10px;
+  }
+
+  .kpi-growth-number {
+    font-size: 28px;
+  }
+
+  .results-note {
+    font-size: 13px;
+  }
+
+  .results-cards {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .result-card {
+    padding: 14px;
+  }
+
+  .result-card-label {
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+
+  .result-card-value {
+    font-size: 15px;
+  }
+
+  /* CTA Section */
+  .cta-section {
+    padding: 40px 0;
+    padding-bottom: calc(40px + var(--safe-area-bottom));
+  }
+
+  .cta-section .title-lg {
+    margin-bottom: 20px;
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 20px;
+    font-size: 14px;
+    border-radius: 10px;
+  }
+
+  /* Thank You Section */
+  .thankyou-section {
+    padding: 40px 0;
+  }
+
+  .thankyou-title {
+    font-size: 20px;
+    margin-bottom: 14px;
+  }
+
+  .thankyou-highlight {
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+
+  .thankyou-divider {
+    width: 50px;
+    height: 3px;
+    margin-bottom: 16px;
+  }
+
+  .thankyou-author {
+    font-size: 13px;
+  }
+
+  /* Footer */
+  footer {
+    padding: 24px 0;
+    padding-bottom: max(24px, var(--safe-area-bottom));
+  }
+
+  footer p {
+    font-size: 12px;
+  }
+}
 
 /* ===================================
    모바일 (320px ~ 640px)
    1900px 기준의 약 25-35% 크기
    =================================== */
-@media (max-width: 640px) {
+@media (min-width: 320px) and (max-width: 640px) {
   /* Layout */
   .section {
     padding: 60px 0;
@@ -20,7 +369,8 @@
 
   .container,
   .container-wide {
-    padding: 0 18px;
+    padding-left: max(18px, var(--safe-area-left));
+    padding-right: max(18px, var(--safe-area-right));
   }
 
   /* Typography - 모바일 최적화 */
@@ -35,7 +385,8 @@
     margin-bottom: 14px;
   }
 
-  .title-lg {
+  .title-lg,
+  .takeaway-line {
     font-size: clamp(24px, 5vw, 28px);
     line-height: 1.4;
   }
@@ -82,7 +433,7 @@
 
   .hero-meta {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     gap: 10px;
     padding-top: 20px;
   }
@@ -148,7 +499,7 @@
   }
 
   .quote-text {
-    font-size: clamp(22px, 4vw, 26px);
+    font-size: clamp(20px, 4.5vw, 24px);
     line-height: 1.5;
   }
 
@@ -195,8 +546,12 @@
   }
 
   .tools-grid {
-    gap: 10px;
+    gap: 14px;
     margin-top: 20px;
+  }
+
+  .tools-row {
+    gap: 12px;
   }
 
   .tool-tag {
@@ -329,6 +684,7 @@
   /* CTA Section */
   .cta-section {
     padding: 60px 0;
+    padding-bottom: calc(60px + var(--safe-area-bottom));
   }
 
   .cta-section .eyebrow {
@@ -380,6 +736,7 @@
   /* Footer */
   footer {
     padding: 28px 0;
+    padding-bottom: max(28px, var(--safe-area-bottom));
   }
 
   footer p {
@@ -403,12 +760,14 @@
 
   .container {
     max-width: 600px;
-    padding: 0 28px;
+    padding-left: max(28px, var(--safe-area-left));
+    padding-right: max(28px, var(--safe-area-right));
   }
 
   .container-wide {
     max-width: 800px;
-    padding: 0 28px;
+    padding-left: max(28px, var(--safe-area-left));
+    padding-right: max(28px, var(--safe-area-right));
   }
 
   /* Typography */
@@ -421,7 +780,8 @@
     font-size: clamp(36px, 5.5vw, 48px);
   }
 
-  .title-lg {
+  .title-lg,
+  .takeaway-line {
     font-size: clamp(32px, 4.5vw, 42px);
   }
 
@@ -528,7 +888,7 @@
   }
 
   .quote-text {
-    font-size: clamp(28px, 3.5vw, 36px);
+    font-size: clamp(26px, 3.2vw, 32px);
   }
 
   /* Process Section */
@@ -574,8 +934,12 @@
   }
 
   .tools-grid {
-    gap: 12px;
+    gap: 16px;
     margin-top: 32px;
+  }
+
+  .tools-row {
+    gap: 14px;
   }
 
   .tool-tag {
@@ -695,6 +1059,7 @@
   /* CTA Section */
   .cta-section {
     padding: 100px 0;
+    padding-bottom: calc(100px + var(--safe-area-bottom));
   }
 
   .cta-section .eyebrow {
@@ -743,6 +1108,7 @@
   /* Footer */
   footer {
     padding: 40px 0;
+    padding-bottom: max(40px, var(--safe-area-bottom));
   }
 
   footer p {
@@ -757,12 +1123,14 @@
 @media (min-width: 1025px) and (max-width: 1440px) {
   .container {
     max-width: 800px;
-    padding: 0 36px;
+    padding-left: max(36px, var(--safe-area-left));
+    padding-right: max(36px, var(--safe-area-right));
   }
 
   .container-wide {
     max-width: 1100px;
-    padding: 0 36px;
+    padding-left: max(36px, var(--safe-area-left));
+    padding-right: max(36px, var(--safe-area-right));
   }
 
   .section {
@@ -783,7 +1151,8 @@
     font-size: clamp(48px, 5.5vw, 64px);
   }
 
-  .title-lg {
+  .title-lg,
+  .takeaway-line {
     font-size: clamp(42px, 4.5vw, 56px);
   }
 
@@ -889,7 +1258,7 @@
   }
 
   .quote-text {
-    font-size: clamp(36px, 3.8vw, 46px);
+    font-size: clamp(36px, 3.7vw, 46px);
   }
 
   /* Process Section */
@@ -934,8 +1303,12 @@
   }
 
   .tools-grid {
-    gap: 16px;
+    gap: 18px;
     margin-top: 40px;
+  }
+
+  .tools-row {
+    gap: 16px;
   }
 
   .tool-tag {
@@ -1141,7 +1514,8 @@
     font-size: clamp(58px, 5vw, 74px);
   }
 
-  .title-lg {
+  .title-lg,
+  .takeaway-line {
     font-size: clamp(50px, 4.5vw, 66px);
   }
 
@@ -1247,7 +1621,7 @@
   }
 
   .quote-text {
-    font-size: clamp(46px, 3.8vw, 58px);
+    font-size: clamp(42px, 3.5vw, 52px);
   }
 
   /* Process Section */
@@ -1292,8 +1666,12 @@
   }
 
   .tools-grid {
-    gap: 18px;
+    gap: 20px;
     margin-top: 48px;
+  }
+
+  .tools-row {
+    gap: 18px;
   }
 
   .tool-tag {
@@ -1501,7 +1879,8 @@
     margin-bottom: 54px;
   }
 
-  .title-lg {
+  .title-lg,
+  .takeaway-line {
     font-size: clamp(56px, 4.5vw, 74px);
     line-height: 1.3;
   }
@@ -1611,7 +1990,7 @@
   }
 
   .quote-text {
-    font-size: clamp(52px, 4vw, 66px);
+    font-size: clamp(48px, 3.5vw, 60px);
   }
 
   /* Process Section */
@@ -1658,6 +2037,10 @@
   .tools-grid {
     gap: 24px;
     margin-top: 64px;
+  }
+
+  .tools-row {
+    gap: 20px;
   }
 
   .tool-tag {
@@ -1831,6 +2214,151 @@
 }
 
 /* ===================================
+   Container Queries - 컴포넌트 단위 반응형
+   =================================== */
+
+/* Process Grid Container */
+.process-grid {
+  container-type: inline-size;
+  container-name: process-container;
+}
+
+@container process-container (max-width: 500px) {
+  .process-card {
+    padding: 20px;
+  }
+  
+  .process-step {
+    font-size: 12px;
+    padding: 4px 10px;
+  }
+  
+  .process-card .title-sm {
+    font-size: 18px;
+  }
+  
+  .process-card .desc-sm {
+    font-size: 14px;
+  }
+}
+
+@container process-container (min-width: 501px) and (max-width: 800px) {
+  .process-card {
+    padding: 28px 24px;
+  }
+  
+  .process-card .title-sm {
+    font-size: 20px;
+  }
+}
+
+/* Value Grid Container */
+.value-grid {
+  container-type: inline-size;
+  container-name: value-container;
+}
+
+@container value-container (max-width: 400px) {
+  .value-card {
+    padding: 20px 16px;
+  }
+  
+  .value-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+    margin-bottom: 14px;
+  }
+  
+  .value-card .title-sm {
+    font-size: 17px;
+  }
+  
+  .value-card .desc-sm {
+    font-size: 14px;
+  }
+}
+
+@container value-container (min-width: 401px) and (max-width: 600px) {
+  .value-card {
+    padding: 28px 24px;
+  }
+  
+  .value-icon {
+    width: 56px;
+    height: 56px;
+    font-size: 24px;
+  }
+}
+
+/* Results Cards Container */
+.results-cards {
+  container-type: inline-size;
+  container-name: results-container;
+}
+
+@container results-container (max-width: 400px) {
+  .result-card {
+    padding: 16px;
+  }
+  
+  .result-card-label {
+    font-size: 12px;
+  }
+  
+  .result-card-value {
+    font-size: 16px;
+  }
+}
+
+@container results-container (min-width: 401px) and (max-width: 700px) {
+  .result-card {
+    padding: 24px;
+  }
+  
+  .result-card-label {
+    font-size: 14px;
+  }
+  
+  .result-card-value {
+    font-size: 18px;
+  }
+}
+
+/* Tools Grid Container */
+.tools-grid {
+  container-type: inline-size;
+  container-name: tools-container;
+}
+
+@container tools-container (max-width: 400px) {
+  .tools-row {
+    gap: 8px;
+  }
+
+  .tool-tag {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+}
+
+/* Stats Grid Container */
+.stats-grid {
+  container-type: inline-size;
+  container-name: stats-container;
+}
+
+@container stats-container (max-width: 500px) {
+  .stat-number {
+    font-size: 36px;
+  }
+  
+  .stat-label {
+    font-size: 14px;
+  }
+}
+
+/* ===================================
    터치 디바이스 최적화
    =================================== */
 @media (hover: none) and (pointer: coarse) {
@@ -1886,9 +2414,115 @@
 }
 
 /* ===================================
+   Prefers-reduced-motion - 접근성
+   모션 감소 선호 사용자를 위한 설정
+   =================================== */
+@media (prefers-reduced-motion: reduce) {
+  /* 모든 애니메이션 및 트랜지션 비활성화 */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Hero 애니메이션 제거 */
+  .hero-content,
+  .hero .eyebrow,
+  .hero .title-xl,
+  .hero .desc,
+  .hero-meta {
+    animation: none;
+  }
+
+  /* 호버 시 움직임 제거 */
+  .process-card:hover,
+  .value-card:hover,
+  .result-card:hover,
+  .problem-item:hover,
+  .structure-item:hover,
+  .stat-item:hover,
+  .btn:hover,
+  .btn-primary:hover,
+  .tool-tag:hover {
+    transform: none;
+  }
+
+  /* 스크롤 기반 애니메이션 제거 */
+  .animate-on-scroll {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 모션 허용 시에만 애니메이션 적용 (더 안전한 접근) */
+@media (prefers-reduced-motion: no-preference) {
+  /* 호버 효과 활성화 */
+  .process-card,
+  .value-card,
+  .result-card,
+  .problem-item,
+  .structure-item {
+    transition: all 0.4s var(--ease-out-cubic);
+  }
+
+  .btn {
+    transition: all 0.2s;
+  }
+
+  .tool-tag {
+    transition: all 0.3s var(--ease-out-cubic);
+  }
+
+  .stat-item {
+    transition: transform 0.3s var(--ease-out-cubic);
+  }
+}
+
+/* ===================================
    다크 모드 대응 (선택적)
    =================================== */
 @media (prefers-color-scheme: dark) {
   /* 다크 모드 지원 시 추가 스타일 */
   /* 현재는 라이트 모드만 지원 */
+}
+
+/* ===================================
+   인쇄 스타일
+   =================================== */
+@media print {
+  .hero {
+    min-height: auto;
+    padding: 40px 0;
+  }
+
+  .section {
+    padding: 40px 0;
+    page-break-inside: avoid;
+  }
+
+  .stats-banner,
+  .quote-section,
+  .cta-section {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .stats-banner * {
+    color: #000 !important;
+  }
+
+  .btn {
+    border: 1px solid #000;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  /* 호버 효과 제거 */
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
 }

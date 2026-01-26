@@ -4,11 +4,12 @@
  */
 
 import { initScrollAnimations, initCounterAnimation } from './animations.js';
-import { initSmoothScroll } from './scroll.js';
+import { initSmoothScroll, initScrollAnimation } from './scroll.js';
 
 // DOM Content Loaded
 document.addEventListener('DOMContentLoaded', function() {
   initScrollAnimations();
   initSmoothScroll();
   initCounterAnimation();
+  initScrollAnimation();
 });
